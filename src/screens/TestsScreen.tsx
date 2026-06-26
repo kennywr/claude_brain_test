@@ -6,11 +6,12 @@ import NBackTest from '../components/tests/NBackTest';
 import DigitSpanTest from '../components/tests/DigitSpanTest';
 import StroopTest from '../components/tests/StroopTest';
 import EnhancedAnimalNamingTest from '../components/tests/EnhancedAnimalNamingTest';
+import TriviaTest from '../components/tests/TriviaTest';
 import DebugMenu from '../components/debug/DebugMenu';
 import { addResult } from '../utils/storage';
 import { TEST_DEFINITIONS } from '../utils/testUtils';
 
-type ActiveTest = null | 'rt' | 'nback' | 'digit' | 'stroop' | 'animal' | 'debug';
+type ActiveTest = null | 'rt' | 'nback' | 'digit' | 'stroop' | 'animal' | 'trivia' | 'debug';
 
 export default function TestsScreen() {
   const [activeTest, setActiveTest] = useState<ActiveTest>(null);
@@ -94,6 +95,15 @@ export default function TestsScreen() {
     );
   }
 
+  if (activeTest === 'trivia') {
+    return (
+      <TriviaTest
+        onComplete={(result) => handleTestComplete('trivia', result)}
+        onCancel={handleTestCancel}
+      />
+    );
+  }
+
   if (activeTest === 'debug') {
     return (
       <DebugMenu
@@ -130,6 +140,8 @@ export default function TestsScreen() {
                   setActiveTest('stroop');
                 } else if (test.id === 'animal') {
                   setActiveTest('animal');
+                } else if (test.id === 'trivia') {
+                  setActiveTest('trivia');
                 } else {
                   Alert.alert('Coming Soon', `${test.name} test is being developed.`);
                 }
