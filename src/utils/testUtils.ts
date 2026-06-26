@@ -34,6 +34,8 @@ export function scoreForChart(testId: string, result: any): number {
     case 'animal':
       // Use difficulty-adjusted score if available, fallback to raw score
       return result.score || result.rawScore || 0;
+    case 'trivia':
+      return result.score || 0;
     default:
       return 0;
   }
@@ -69,5 +71,11 @@ export const TEST_DEFINITIONS = [
     name: 'Animal Naming',
     description: 'Tests visual recognition and semantic memory',
     color: '#7C3AED'
+  },
+  {
+    id: 'trivia',
+    name: 'General Knowledge Trivia',
+    description: '20-question quiz across science, history, geography & more',
+    color: '#EC4899'
   }
 ];
