@@ -23,6 +23,8 @@ export default {
     },
     android: {
       package: "com.kennywr.braintestmobile",
+      targetSdkVersion: 36,
+      minSdkVersion: 26,
       adaptiveIcon: {
         foregroundImage: "./assets/adaptive-icon.png",
         backgroundColor: "#ffffff"
